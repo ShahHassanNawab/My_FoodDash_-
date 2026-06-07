@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Cart — FoodDash</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="cart">
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">🍔 Food<span>Dash</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="restaurants.html">Restaurants</a></li>
+        <li><a href="tracking.html">Track Order</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="cart.html" class="nav-cart-btn">🛒 <span class="cart-badge">0</span></a>
+        <a href="login.html" class="btn-login">Login</a>
+        <button class="nav-toggle" id="nav-toggle"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="index.html">🏠 Home</a><a href="menu.html">🍽️ Menu</a>
+    <a href="cart.html">🛒 Cart</a><a href="login.html">👤 Login</a>
+  </div>
+
+  <!-- Page Header -->
+  <div style="background:linear-gradient(135deg,#fff3ee,#ffe8dc);padding:80px 0 30px;text-align:center;">
+    <div class="container">
+      <div class="tag tag-orange" style="margin-bottom:12px;">🛒 Your Cart</div>
+      <h1 class="section-title">My Cart</h1>
+      <p style="color:var(--text-light);">Review your items before checkout</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="cart-layout">
+
+      <!-- Cart Items -->
+      <div class="cart-items-section">
+        <div class="cart-items-header">
+          <h2>Cart Items <span id="cart-count-text" style="color:var(--text-light);font-size:0.9rem;font-weight:400;"></span></h2>
+          <a href="menu.html" style="font-size:0.85rem;color:var(--primary);font-weight:600;">+ Add More Items</a>
+        </div>
+
+        <!-- Empty State -->
+        <div class="cart-empty" id="cart-empty" style="display:none;">
+          <div class="cart-empty-icon">🛒</div>
+          <h3>Your cart is empty</h3>
+          <p>Looks like you haven't added anything yet</p>
+          <a href="menu.html" class="btn-primary">Browse Menu</a>
+        </div>
+
+        <!-- Items List (rendered by JS) -->
+        <div id="cart-items-list"></div>
+      </div>
+
+      <!-- Order Summary -->
+      <div id="cart-summary-section" class="cart-summary-section">
+        <h3>Order Summary</h3>
+        <div class="summary-row"><span>Subtotal</span><span id="cart-subtotal">Rs. 0.00</span></div>
+        <div class="summary-row"><span>Delivery Fee</span><span id="cart-delivery">Rs. 0.00</span></div>
+        <div class="summary-row"><span>Tax (8%)</span><span id="cart-tax">Rs. 0.00</span></div>
+        <div class="summary-row total"><span>Total</span><span id="cart-total">Rs. 0.00</span></div>
+
+        <!-- Promo Code -->
+        <div style="margin:16px 0;">
+          <div style="display:flex;gap:8px;">
+            <input type="text" placeholder="Promo code" style="flex:1;padding:10px 14px;border:2px solid var(--border);border-radius:var(--radius-sm);font-size:0.88rem;" />
+            <button class="btn-primary" style="padding:10px 16px;font-size:0.85rem;">Apply</button>
+          </div>
+        </div>
+
+        <a href="payment.html" class="btn-primary checkout-btn" style="display:block;text-align:center;">
+          Proceed to Checkout →
+        </a>
+        <a href="menu.html" style="display:block;text-align:center;margin-top:12px;font-size:0.85rem;color:var(--text-light);">← Continue Shopping</a>
+      </div>
+
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div><div class="footer-logo">🍔 Food<span>Dash</span></div><p class="footer-desc">Delivering happiness to your doorstep.</p></div>
+        <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="menu.html">Menu</a></li></ul></div>
+        <div class="footer-col"><h4>Account</h4><ul><li><a href="login.html">Login</a></li><li><a href="register.html">Register</a></li></ul></div>
+        <div class="footer-col"><h4>Contact</h4><ul><li><a href="#">📞 +92 300 1234567</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><p>© 2026 FoodDash. All rights reserved.</p></div>
+    </div>
+  </footer>
+
+  <button id="scroll-top">↑</button>
+  <script src="script.js"></script>
+</body>
+</html>

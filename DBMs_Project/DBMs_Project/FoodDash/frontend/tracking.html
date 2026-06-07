@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>FoodDash | Order Tracking</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!--
+    FoodDash — tracking.html
+    Live order tracking with 4 steps:
+    Step 1: Confirmed → Step 2: Prepared → Step 3: Out for Delivery → Step 4: Delivered
+
+    Tracking state managed via activeOrder.trackingStep in js/script.js
+    advanceTracking() moves the order forward one step at a time.
+-->
+<div class="app-container" id="appRoot">
+    <!-- Tracking panel injected by script.js render() when currentView === 'tracking' -->
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>

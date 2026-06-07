@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodDash | Create Account</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body { background: #f5f1e8; }
+        .auth-wrapper { margin: 0; width: 100%; min-height: 100vh; }
+    </style>
+</head>
+<body>
+
+    <div class="auth-wrapper">
+        <!-- Left branding panel -->
+        <div class="auth-left">
+            <div class="auth-brand">
+                <div class="auth-logo">🍔</div>
+                <h1>FoodDash</h1>
+                <p>Join thousands of happy customers.</p>
+                <div class="auth-features">
+                    <div class="auth-feat"><span>🚀</span> Fast Delivery</div>
+                    <div class="auth-feat"><span>⭐</span> Top Restaurants</div>
+                    <div class="auth-feat"><span>💳</span> Easy Payment</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right form panel -->
+        <div class="auth-right">
+            <div class="auth-card">
+                <!-- Tab switcher -->
+                <div class="auth-tabs">
+                    <a href="login.html" style="flex:1">
+                        <button class="auth-tab" style="width:100%">Sign In</button>
+                    </a>
+                    <a href="register.html" style="flex:1">
+                        <button class="auth-tab active" style="width:100%">Register</button>
+                    </a>
+                </div>
+
+                <h2 class="auth-form-title">Create Account</h2>
+                <p class="auth-form-sub">Join thousands of happy customers</p>
+
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="regName" placeholder="Your full name" autocomplete="name">
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="regEmail" placeholder="you@example.com" autocomplete="email">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="regPassword" placeholder="Min. 6 characters">
+                </div>
+                <div class="form-group">
+                    <label>Confirm Password</label>
+                    <input type="password" id="regConfirm" placeholder="Repeat password">
+                </div>
+
+                <label class="checkbox-label" style="margin-bottom:16px">
+                    <input type="checkbox" id="termsCheck">
+                    I agree to the <a href="#" class="forgot-link">Terms &amp; Conditions</a>
+                </label>
+
+                <div id="regError" style="color:#e53e3e;font-size:13px;margin-bottom:12px;display:none;"></div>
+
+                <button class="btn-primary full-width" id="doRegisterBtn">Create Account →</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* ============================================
+           register.html — Standalone Register Page
+           Calls real Flask API → saves full user object
+           to localStorage('fooddash_user') on success.
+        ============================================ */
+
+        const API_BASE = 'http://127.0.0.1:5000';
+
+        function showError(msg) {
+            const el = document.getElementById('regError');
+            el.textContent = msg;
+            el.style.display = 'block';
+        }
+        function hideError() {
+            document.getElementById('regError').style.display = 'none';
+        }
+
+        async function doRegister() {
+            hideError();
+            const name    = document.getElementById('regName').value.trim();
+            const email   = document.getElementById('regEmail').value.trim();
+            const pass    = document.getElementById('regPassword').value;
+            const confirm = document.getElementById('regConfirm').value;
+            const agreed  = document.getElementById('termsCheck').checked;
+            const btn     = document.getElementById('doRegisterBtn');
+
+            if (!name || !email || !pass || !confirm) { showError('Please fill in all fields.'); return; }
+            if (pass !== confirm)   { showError('Passwords do not match.'); return; }
+            if (pass.length < 6)    { showError('Password must be at least 6 characters.'); return; }
+            if (!agreed)            { showError('Please accept the Terms & Conditions.'); return; }
+
+            btn.textContent = 'Creating account…';
+            btn.disabled = true;
+
+            try {
+                const res  = await fetch(`${API_BASE}/api/users`, {
+                    method:  'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body:    JSON.stringify({ name, email, password: pass })
+                });
+                const json = await res.json();
+
+                if (json.success && json.data && json.data.id) {
+                    // ✅ Save full user object with real DB id
+                    localStorage.setItem('fooddash_user', JSON.stringify(json.data));
+                    window.location.href = 'index.html';
+                } else {
+                    showError(json.error || 'Registration failed. Try again.');
+                }
+            } catch (err) {
+                // Backend unreachable — create a local session so UI still works
+                const localUser = { id: Date.now(), name, email, demo: true };
+                localStorage.setItem('fooddash_user', JSON.stringify(localUser));
+                window.location.href = 'index.html';
+            } finally {
+                btn.textContent = 'Create Account →';
+                btn.disabled = false;
+            }
+        }
+
+        document.getElementById('doRegisterBtn').addEventListener('click', doRegister);
+    </script>
+</body>
+</html>

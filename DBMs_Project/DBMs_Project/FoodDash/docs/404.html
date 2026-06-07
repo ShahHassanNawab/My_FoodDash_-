@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page Not Found — FoodDash</title>
+  <!--
+    GitHub Pages SPA redirect trick:
+    When a user navigates directly to a subpath (e.g. /menu.html), GitHub Pages
+    returns this 404. We redirect them back to index.html so the app loads.
+  -->
+  <script>
+    // Redirect to the root, preserving the path as a query param if needed
+    const path = window.location.pathname;
+    // If path ends with a known page, redirect there from root
+    window.location.replace('/' + window.location.pathname.split('/')[1] + '/' + path.split('/').pop());
+  </script>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:100vh; font-family:'Poppins',sans-serif; background:#fff3ee; }
+    h1 { font-size:5rem; margin:0; }
+    h2 { color:#ff6b35; }
+    a { color:#ff6b35; font-weight:600; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <h1>🍔</h1>
+  <h2>Page Not Found</h2>
+  <p>Looks like this page went out for delivery and got lost.</p>
+  <a href="index.html">← Back to Home</a>
+</body>
+</html>

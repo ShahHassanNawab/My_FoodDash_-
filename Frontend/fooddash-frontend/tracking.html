@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Track Order — FoodDash</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="tracking">
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">🍔 Food<span>Dash</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="restaurants.html">Restaurants</a></li>
+        <li><a href="tracking.html" class="active">Track Order</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="cart.html" class="nav-cart-btn">🛒 <span class="cart-badge">0</span></a>
+        <a href="login.html" class="btn-login">Login</a>
+        <button class="nav-toggle" id="nav-toggle"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="index.html">🏠 Home</a>
+    <a href="menu.html">🍽️ Menu</a>
+    <a href="restaurants.html">🏪 Restaurants</a>
+    <a href="cart.html">🛒 Cart</a>
+    <a href="login.html">👤 Login</a>
+  </div>
+
+  <!-- Page Header -->
+  <div style="background:linear-gradient(135deg,#fff3ee,#ffe8dc);padding:80px 0 30px;text-align:center;">
+    <div class="container">
+      <div class="tag tag-orange" style="margin-bottom:12px;">📍 Live Tracking</div>
+      <h1 class="section-title">Track Your Order</h1>
+      <p style="color:var(--text-light);">Real-time updates on your delivery status</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="tracking-layout">
+
+      <!-- Tracking Timeline -->
+      <div class="tracking-card">
+        <h2>Order Status</h2>
+        <div class="tracking-order-id">Order ID: <span id="tracking-order-id">FD-1748000000001</span></div>
+
+        <!-- Progress Bar -->
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="delivery-progress-fill"></div>
+        </div>
+
+        <!-- Steps -->
+        <div class="tracking-steps">
+          <div class="tracking-step done">
+            <div class="step-dot">✓</div>
+            <div class="step-info">
+              <div class="step-info-title">Order Confirmed</div>
+              <div class="step-info-time">Your order has been received</div>
+            </div>
+          </div>
+          <div class="tracking-step done">
+            <div class="step-dot">✓</div>
+            <div class="step-info">
+              <div class="step-info-title">Preparing Food</div>
+              <div class="step-info-time">Restaurant is preparing your order</div>
+            </div>
+          </div>
+          <div class="tracking-step active">
+            <div class="step-dot">🛵</div>
+            <div class="step-info">
+              <div class="step-info-title">Out for Delivery</div>
+              <div class="step-info-time">Rider is on the way — ETA 10 mins</div>
+            </div>
+          </div>
+          <div class="tracking-step">
+            <div class="step-dot">🏠</div>
+            <div class="step-info">
+              <div class="step-info-title">Delivered</div>
+              <div class="step-info-time">Enjoy your meal!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Panel -->
+      <div>
+        <!-- Map Placeholder -->
+        <div class="tracking-card" style="margin-bottom:20px;">
+          <h3 style="margin-bottom:16px;">Live Map</h3>
+          <div class="tracking-map">🗺️</div>
+          <p style="font-size:0.82rem;color:var(--text-light);text-align:center;">Rider is 1.2 km away from your location</p>
+        </div>
+
+        <!-- Rider Info -->
+        <div class="tracking-card" style="margin-bottom:20px;">
+          <h3 style="margin-bottom:16px;">Your Rider</h3>
+          <div class="rider-info">
+            <div class="rider-avatar">🧑‍🦱</div>
+            <div>
+              <div class="rider-name">Bilal Ahmed</div>
+              <div class="rider-rating">⭐ 4.9 · 1,240 deliveries</div>
+            </div>
+            <button class="rider-call" title="Call rider">📞</button>
+          </div>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="tracking-card">
+          <h3 style="margin-bottom:16px;">Order Summary</h3>
+          <div class="summary-row"><span>🍔 Zinger Burger x1</span><span>Rs. 650</span></div>
+          <div class="summary-row"><span>🍕 Margherita Pizza x1</span><span>Rs. 950</span></div>
+          <div class="summary-row"><span>Delivery Fee</span><span>Free</span></div>
+          <div class="summary-row total"><span>Total</span><span>Rs. 1,600</span></div>
+          <div style="margin-top:16px;text-align:center;">
+            <a href="index.html" class="btn-primary" style="width:100%;display:block;text-align:center;">
+              🏠 Back to Home
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div><div class="footer-logo">🍔 Food<span>Dash</span></div><p class="footer-desc">Delivering happiness to your doorstep.</p><div class="footer-social"><a href="#">📘</a><a href="#">📸</a><a href="#">🐦</a></div></div>
+        <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="menu.html">Menu</a></li><li><a href="restaurants.html">Restaurants</a></li></ul></div>
+        <div class="footer-col"><h4>Account</h4><ul><li><a href="login.html">Login</a></li><li><a href="register.html">Register</a></li></ul></div>
+        <div class="footer-col"><h4>Contact</h4><ul><li><a href="#">📞 +92 300 1234567</a></li><li><a href="#">📧 hello@fooddash.pk</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><p>© 2026 FoodDash. All rights reserved.</p></div>
+    </div>
+  </footer>
+
+  <button id="scroll-top">↑</button>
+  <script src="script.js"></script>
+</body>
+</html>
