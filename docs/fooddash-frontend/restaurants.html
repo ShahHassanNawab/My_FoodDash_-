@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Restaurants — FoodDash</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="restaurants">
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">🍔 Food<span>Dash</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="restaurants.html" class="active">Restaurants</a></li>
+        <li><a href="tracking.html">Track Order</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="cart.html" class="nav-cart-btn">🛒 <span class="cart-badge">0</span></a>
+        <a href="login.html" class="btn-login">Login</a>
+        <button class="nav-toggle" id="nav-toggle"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="index.html">🏠 Home</a><a href="menu.html">🍽️ Menu</a>
+    <a href="restaurants.html">🏪 Restaurants</a><a href="cart.html">🛒 Cart</a><a href="login.html">👤 Login</a>
+  </div>
+
+  <!-- Hero -->
+  <div class="restaurants-hero" style="padding-top:calc(var(--navbar-h) + 40px);">
+    <div class="container">
+      <div class="tag tag-orange" style="margin-bottom:12px;">🏪 All Restaurants</div>
+      <h1>Find Your Favourite Restaurant</h1>
+      <p>Discover top-rated restaurants near you</p>
+      <!-- Search -->
+      <div style="max-width:480px;margin:24px auto 0;display:flex;background:var(--white);border-radius:var(--radius-xl);overflow:hidden;box-shadow:var(--shadow-md);">
+        <input type="text" placeholder="🔍  Search restaurants..." style="flex:1;padding:13px 18px;border:none;font-size:0.95rem;" />
+        <button class="btn-primary" style="border-radius:0;padding:13px 22px;">Search</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filters -->
+  <div class="container">
+    <div class="rest-filters">
+      <button class="rest-filter-chip active" data-filter="all">🍽️ All</button>
+      <button class="rest-filter-chip" data-filter="fastfood">🍔 Fast Food</button>
+      <button class="rest-filter-chip" data-filter="pizza">🍕 Pizza</button>
+      <button class="rest-filter-chip" data-filter="desi">🍛 Desi</button>
+      <button class="rest-filter-chip" data-filter="chinese">🥡 Chinese</button>
+      <button class="rest-filter-chip" data-filter="dessert">🍰 Desserts</button>
+      <button class="rest-filter-chip" data-filter="cafe">☕ Cafe</button>
+    </div>
+
+    <!-- Restaurant Grid -->
+    <div class="restaurants-grid">
+
+      <div class="restaurant-card" data-type="fastfood" onclick="window.location.href='menu.html'">
+        <img class="restaurant-card-img" src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=500&q=80" alt="KFC" />
+        <div class="restaurant-card-body">
+          <div class="restaurant-card-name">KFC Pakistan</div>
+          <div class="restaurant-card-meta">
+            <span>⭐ 4.5</span><span>🕐 25-35 min</span><span>🛵 Free delivery</span>
+          </div>
+          <div class="restaurant-card-tags">
+            <span class="tag tag-orange">Fried Chicken</span>
+            <span class="tag tag-green">Open</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="restaurant-card" data-type="pizza" onclick="window.location.href='menu.html'">
+        <img class="restaurant-card-img" src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=500&q=80" alt="Pizza Hut" />
+        <div class="restaurant-card-body">
+          <div class="restaurant-card-name">Pizza Hut</div>
+          <div class="restaurant-card-meta">
+            <span>⭐ 4.3</span><span>🕐 30-40 min</span><span>🛵 Rs. 50</span>
+          </div>
+          <div class="restaurant-card-tags">
+            <span class="tag tag-orange">Pizza</span>
+            <span class="tag tag-green">Open</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="restaurant-card" data-type="desi" onclick="window.location.href='menu.html'">
+        <img class="restaurant-card-img" src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=500&q=80" alt="Biryani House" />
+        <div class="restaurant-card-body">
+          <div class="restaurant-card-name">Biryani House</div>
+          <div class="restaurant-card-meta">
+            <span>⭐ 4.7</span><span>🕐 20-30 min</span><span>🛵 Free delivery</span>
+          </div>
+          <div class="restaurant-card-tags">
+            <span class="tag tag-orange">Desi</span>
+            <span class="tag tag-green">Open</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="restaurant-card" data-type="fastfood" onclick="window.location.href='menu.html'">
+        <img class="restaurant-card-img" src="https://images.unsplash.com/photo-1561758033-d89a9ad46330?w=500&q=80" alt="Cheezious" />
+        <div class="restaurant-card-body">
+          <div class="restaurant-card-name">Cheezious</div>
+          <div class="restaurant-card-meta">
+            <span>⭐ 4.6</span><span>🕐 25-35 min</span><span>🛵 Free delivery</span>
+          </div>
+          <div class="restaurant-card-tags">
+            <span class="tag tag-orange">Burgers</span>
+            <span class="tag tag-green">Open</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="restaurant-card" data-type="chinese" onclick="window.location.href='menu.html'">
+        <div class="restaurant-card-img-emoji" style="background:linear-gradient(135deg,#e8f4f8,#d4eaf5);">🥡</div>
+        <div class="restaurant-card-body">
+          <div class="restaurant-card-name">Dragon Palace</div>
+          <div class="restaurant-card-meta">
+            <span>⭐ 4.2</span><span>🕐 35-45 min</span><span>🛵 Rs. 80</span>
+          </div>
+          <div class="restaurant-card-tags">
+            <span class="tag tag-orange">Chinese</span>
+            <span class="tag tag-green">Open</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="restaurant-card" data-type="dessert" onclick="window.location.href='menu.html'">
+        <img class="restaurant-card-img" src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=500&q=80" alt="Sweet Tooth" />
+        <div class="restaurant-card-body">
+          <div class="restaurant-card-name">Sweet Tooth Bakery</div>
+          <div class="restaurant-card-meta">
+            <span>⭐ 4.8</span><span>🕐 20-30 min</span><span>🛵 Free delivery</span>
+          </div>
+          <div class="restaurant-card-tags">
+            <span class="tag tag-orange">Desserts</span>
+            <span class="tag tag-yellow">Best Seller</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="restaurant-card" data-type="cafe" onclick="window.location.href='menu.html'">
+        <img class="restaurant-card-img" src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=500&q=80" alt="Cafe" />
+        <div class="restaurant-card-body">
+          <div class="restaurant-card-name">The Coffee House</div>
+          <div class="restaurant-card-meta">
+            <span>⭐ 4.4</span><span>🕐 15-25 min</span><span>🛵 Rs. 50</span>
+          </div>
+          <div class="restaurant-card-tags">
+            <span class="tag tag-orange">Cafe</span>
+            <span class="tag tag-green">Open</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="restaurant-card" data-type="desi" onclick="window.location.href='menu.html'">
+        <div class="restaurant-card-img-emoji" style="background:linear-gradient(135deg,#fff3ee,#ffe8dc);">🍢</div>
+        <div class="restaurant-card-body">
+          <div class="restaurant-card-name">BBQ Tonight</div>
+          <div class="restaurant-card-meta">
+            <span>⭐ 4.5</span><span>🕐 30-40 min</span><span>🛵 Free delivery</span>
+          </div>
+          <div class="restaurant-card-tags">
+            <span class="tag tag-orange">BBQ</span>
+            <span class="tag tag-green">Open</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div><div class="footer-logo">🍔 Food<span>Dash</span></div><p class="footer-desc">Delivering happiness to your doorstep.</p><div class="footer-social"><a href="#">📘</a><a href="#">📸</a><a href="#">🐦</a></div></div>
+        <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="menu.html">Menu</a></li><li><a href="restaurants.html">Restaurants</a></li></ul></div>
+        <div class="footer-col"><h4>Account</h4><ul><li><a href="login.html">Login</a></li><li><a href="register.html">Register</a></li></ul></div>
+        <div class="footer-col"><h4>Contact</h4><ul><li><a href="#">📞 +92 300 1234567</a></li><li><a href="#">📧 hello@fooddash.pk</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><p>© 2026 FoodDash. All rights reserved.</p></div>
+    </div>
+  </footer>
+
+  <button id="scroll-top">↑</button>
+  <script src="script.js"></script>
+</body>
+</html>
