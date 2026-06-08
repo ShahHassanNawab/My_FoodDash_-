@@ -244,7 +244,8 @@ or use VS Code Live Server.
 Main landing page with featured restaurants, categories, and search functionality.
 
 <p align="center">
-  <img width="972" alt="Home Page" src="https://github.com/user-attachments/assets/2c66a51d-046b-4758-bb1d-3bd5de41a2c9">
+  <img width="974" height="948" alt="image" src="https://github.com/user-attachments/assets/c299ca30-8c06-4665-8cfb-f30223b92cbe" />
+
 </p>
 
 ### 🍔 Menu Page
