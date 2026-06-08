@@ -1,9 +1,5 @@
 # 🍔 FoodDash - Full Stack Food Delivery Platform
 
-FoodDash is a complete full-stack food delivery web application built using **HTML, CSS, JavaScript, Python Flask, and MySQL**.
-
-The project simulates a modern food ordering platform where users can browse restaurants, view menus, manage carts, place orders, make payments, and track deliveries in real time.
-
 
 FoodDash is a full-stack food delivery web application developed as a **Database Management Systems (DBMS) Semester Project**. The system is designed to demonstrate the practical implementation of database concepts, including relational database design, normalization, stored procedures, views, foreign key constraints, and CRUD operations.
 
