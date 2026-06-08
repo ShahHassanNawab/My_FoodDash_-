@@ -252,7 +252,8 @@ Main landing page with featured restaurants, categories, and search functionalit
 Browse food items, categories, and add products to the cart.
 
 <p align="center">
-  <img width="1592" alt="Menu Page" src="https://github.com/user-attachments/assets/54ea2a74-c10a-48ec-bd36-b4ab17a8560f">
+    <img width="1343" height="897" alt="image" src="https://github.com/user-attachments/assets/77b33cb2-16aa-4cb0-ad1c-e890b02da5b0" />
+
   <img width="1585" height="944" alt="image" src="https://github.com/user-attachments/assets/f21ce78b-12bd-435e-a999-08c9ab13083d" />
 
 </p>
